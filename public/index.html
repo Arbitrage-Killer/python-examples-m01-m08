@@ -221,7 +221,7 @@ function refresh(preferred) {
  hits=matches();
  let preferredHit=hits.find(x=>x.id===preferred);
  const current=preferredHit||hits[0];
- $('status').textContent=count(hits.length,'entry');
+ $('status').textContent=hits.length.toLocaleString('en-US')+(hits.length===1?' entry':' entries');
  for (const b of all('[data-shelf]')) b.setAttribute('aria-pressed',String(b.dataset.shelf===shelf));
  const list=document.createDocumentFragment();
  for (const entry of hits) {
